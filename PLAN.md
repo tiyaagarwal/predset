@@ -34,11 +34,11 @@ Python >= 3.11.
 ## Milestones
 
 ### Mon - foundations
-- [ ] Scaffold, CI, lint, strict typing, coverage gate
-- [ ] Finite-sample conformal quantile (+ weighted) with property tests
-- [ ] Model protocols and NumPy ridge regression
-- [ ] Split conformal regression (absolute residual) + coverage tests
-- [ ] Metrics (coverage, width) and synthetic heteroscedastic data
+- [x] Scaffold, CI, lint, strict typing, coverage gate
+- [x] Finite-sample conformal quantile (+ weighted) with property tests
+- [x] Model protocols and NumPy ridge regression
+- [x] Split conformal regression (absolute residual) + coverage tests
+- [x] Metrics (coverage, width, Winkler interval score) and synthetic heteroscedastic data
 
 ### Tue - classification
 - [ ] Softmax regression reference model
