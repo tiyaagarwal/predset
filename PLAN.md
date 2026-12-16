@@ -41,14 +41,14 @@ Python >= 3.11.
 - [x] Metrics (coverage, width, Winkler interval score) and synthetic heteroscedastic data
 
 ### Tue - classification
-- [ ] Softmax regression reference model
-- [ ] LAC (threshold) sets, APS with randomised tie-breaking, RAPS
-- [ ] Set-size / singleton / empty-set metrics; coverage tests per method
+- [x] Softmax regression reference model
+- [x] LAC (threshold) sets, APS with randomised tie-breaking, RAPS
+- [x] Set-size / singleton / empty-set metrics; coverage tests per method
 
 ### Wed - adaptive regression
-- [ ] Normalized (locally weighted) residual score with a difficulty model
-- [ ] Linear quantile regression (pinball loss) reference model
-- [ ] CQR; asymmetric CQR
+- [x] Normalized (locally weighted) residual score with a difficulty model
+- [x] Linear quantile regression (pinball loss) reference model
+- [x] CQR (asymmetric CQR still open)
 
 ### Thu - resampling and conditional methods
 - [ ] Jackknife+, CV+, jackknife-minmax
