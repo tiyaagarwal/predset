@@ -69,3 +69,77 @@ class RidgeRegression:
             raise ValueError(f"expected {self.coef_.shape[0]} features, got {Xa.shape[1]}")
         out: FloatArray = Xa @ self.coef_ + self.intercept_
         return out
+
+
+def polynomial_features(X: npt.ArrayLike, degree: int) -> FloatArray:
+    """Per-feature powers ``x, x^2, ..., x^degree`` (no cross terms), column-stacked."""
+    if degree < 1:
+        raise ValueError(f"degree must be >= 1, got {degree}")
+    Xa = as_2d(X)
+    out: FloatArray = np.hstack([Xa**p for p in range(1, degree + 1)])
+    return out
+
+
+def pinball_loss(y: npt.ArrayLike, pred: npt.ArrayLike, tau: float) -> float:
+    """Mean pinball (quantile) loss of ``pred`` as a ``tau``-quantile of ``y``."""
+    if not 0.0 < tau < 1.0:
+        raise ValueError(f"tau must be in (0, 1), got {tau!r}")
+    r = np.asarray(y, dtype=np.float64) - np.asarray(pred, dtype=np.float64)
+    return float(np.mean(np.maximum(tau * r, (tau - 1.0) * r)))
+
+
+class QuantileRegression:
+    """Linear ``tau``-quantile regression, fitted by iteratively reweighted least squares.
+
+    Minimises the pinball loss. Each IRLS step solves a weighted ridge problem with weights
+    ``tau / |r|`` (``r >= 0``) or ``(1 - tau) / |r|`` (``r < 0``), the residual magnitude
+    floored at ``eps`` so interpolated points do not blow up. This is an approximation to
+    the exact linear-programming solution; conformal validity never depends on its accuracy.
+    """
+
+    def __init__(
+        self, tau: float = 0.5, *, alpha: float = 1e-6, max_iter: int = 200, eps: float = 1e-6
+    ) -> None:
+        if not 0.0 < tau < 1.0:
+            raise ValueError(f"tau must be in (0, 1), got {tau!r}")
+        if alpha < 0 or max_iter < 1 or eps <= 0:
+            raise ValueError("alpha must be >= 0, max_iter >= 1 and eps > 0")
+        self.tau = tau
+        self.alpha = alpha
+        self.max_iter = max_iter
+        self.eps = eps
+        self.coef_: FloatArray | None = None
+        self.intercept_: float = 0.0
+
+    def fit(self, X: npt.ArrayLike, y: npt.ArrayLike) -> Self:
+        Xa = as_2d(X)
+        ya = np.asarray(y, dtype=np.float64).ravel()
+        if Xa.shape[0] != ya.shape[0]:
+            raise ValueError(f"X has {Xa.shape[0]} rows but y has {ya.shape[0]}")
+        if Xa.shape[0] == 0:
+            raise ValueError("cannot fit on zero samples")
+        design = np.hstack([np.ones((Xa.shape[0], 1)), Xa])
+        penalty = self.alpha * np.eye(design.shape[1])
+        penalty[0, 0] = 0.0
+        beta, *_ = np.linalg.lstsq(design.T @ design + penalty, design.T @ ya, rcond=None)
+        for _ in range(self.max_iter):
+            r = ya - design @ beta
+            w = np.where(r >= 0, self.tau, 1.0 - self.tau) / np.maximum(np.abs(r), self.eps)
+            gram = design.T @ (design * w[:, None]) + penalty
+            new, *_ = np.linalg.lstsq(gram, design.T @ (w * ya), rcond=None)
+            converged = bool(np.max(np.abs(new - beta)) < 1e-10)
+            beta = new
+            if converged:
+                break
+        self.intercept_ = float(beta[0])
+        self.coef_ = beta[1:]
+        return self
+
+    def predict(self, X: npt.ArrayLike) -> FloatArray:
+        if self.coef_ is None:
+            raise RuntimeError("model is not fitted")
+        Xa = as_2d(X)
+        if Xa.shape[1] != self.coef_.shape[0]:
+            raise ValueError(f"expected {self.coef_.shape[0]} features, got {Xa.shape[1]}")
+        out: FloatArray = Xa @ self.coef_ + self.intercept_
+        return out
