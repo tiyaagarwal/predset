@@ -66,7 +66,7 @@ class SplitConformalRegressor:
         return conformal_quantile(self.calibration_scores_, alpha)
 
     def predict(self, X: npt.ArrayLike) -> FloatArray:
-        """Point predictions of the underlying model."""
+        """Raw output of the underlying model (point predictions, or e.g. quantile columns)."""
         return self.model.predict(as_2d(X))
 
     def predict_interval(
