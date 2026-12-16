@@ -1,5 +1,14 @@
 """predset: distribution-free prediction intervals and sets via conformal prediction."""
 
+from predset.classification import SplitConformalClassifier
+from predset.classification_metrics import (
+    empty_rate,
+    mean_set_size,
+    set_coverage,
+    singleton_rate,
+)
+from predset.classification_scores import APS, LAC, RAPS
+from predset.classifiers import Classifier, SoftmaxRegression
 from predset.interval_models import MeanScale, QuantilePair
 from predset.metrics import interval_coverage, interval_score, mean_width
 from predset.models import (
@@ -16,6 +25,16 @@ from predset.scores import AbsoluteResidual, CQRScore, NormalizedResidual
 __version__ = "0.1.0"
 
 __all__ = [
+    "APS",
+    "LAC",
+    "RAPS",
+    "Classifier",
+    "SoftmaxRegression",
+    "SplitConformalClassifier",
+    "empty_rate",
+    "mean_set_size",
+    "set_coverage",
+    "singleton_rate",
     "AbsoluteResidual",
     "CQRScore",
     "MeanScale",
