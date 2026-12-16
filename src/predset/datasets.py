@@ -43,3 +43,29 @@ def train_calib_test_split(
     """Random disjoint index sets for a three-way split of ``n_train + n_calib + n_test``."""
     perm = np.random.default_rng(seed).permutation(n_train + n_calib + n_test)
     return perm[:n_train], perm[n_train : n_train + n_calib], perm[n_train + n_calib :]
+
+
+@dataclass(frozen=True)
+class ClassificationData:
+    X: FloatArray
+    y: npt.NDArray[np.intp]
+
+
+def gaussian_blobs(
+    n: int, *, n_classes: int = 5, n_features: int = 2, spread: float = 1.0, seed: int | None = None
+) -> ClassificationData:
+    """Overlapping Gaussian classes with centres on a circle of radius 2 (first two axes).
+
+    ``spread`` is the within-class standard deviation; larger values mean more overlap, so
+    some points are intrinsically ambiguous and sets must grow to keep coverage.
+    """
+    if n < 0 or n_classes < 2 or n_features < 2 or spread <= 0:
+        raise ValueError("need n >= 0, n_classes >= 2, n_features >= 2 and spread > 0")
+    rng = np.random.default_rng(seed)
+    angles = 2.0 * np.pi * np.arange(n_classes) / n_classes
+    centres = np.zeros((n_classes, n_features))
+    centres[:, 0] = 2.0 * np.cos(angles)
+    centres[:, 1] = 2.0 * np.sin(angles)
+    y = rng.integers(0, n_classes, size=n).astype(np.intp)
+    X = centres[y] + rng.normal(scale=spread, size=(n, n_features))
+    return ClassificationData(X=X, y=y)
