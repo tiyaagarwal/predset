@@ -132,7 +132,7 @@ class QuantileRegression:
             if converged:
                 break
         self.intercept_ = float(beta[0])
-        self.coef_ = beta[1:]
+        self.coef_ = np.asarray(beta[1:], dtype=np.float64)
         return self
 
     def predict(self, X: npt.ArrayLike) -> FloatArray:
