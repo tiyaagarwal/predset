@@ -26,10 +26,15 @@ from predset.models import (
     polynomial_features,
 )
 from predset.mondrian import ClassConditionalClassifier, MondrianConformalRegressor
-from predset.quantile import conformal_quantile, weighted_conformal_quantile
+from predset.quantile import (
+    conformal_quantile,
+    weighted_conformal_quantile,
+    weighted_conformal_quantiles,
+)
 from predset.regression import SplitConformalRegressor
 from predset.resampling import CrossConformalRegressor
 from predset.scores import AbsoluteResidual, CQRScore, NormalizedResidual
+from predset.shift import LogisticDensityRatio, WeightedConformalRegressor
 
 __version__ = "0.1.0"
 
@@ -49,6 +54,7 @@ __all__ = [
     "AbsoluteResidual",
     "CQRScore",
     "CrossConformalRegressor",
+    "LogisticDensityRatio",
     "MeanScale",
     "NormalizedResidual",
     "QuantilePair",
@@ -68,5 +74,7 @@ __all__ = [
     "mean_width",
     "pinball_loss",
     "polynomial_features",
+    "WeightedConformalRegressor",
     "weighted_conformal_quantile",
+    "weighted_conformal_quantiles",
 ]
