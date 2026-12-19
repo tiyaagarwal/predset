@@ -51,19 +51,19 @@ Python >= 3.11.
 - [x] CQR (asymmetric CQR still open)
 
 ### Thu - resampling and conditional methods
-- [ ] Jackknife+, CV+, jackknife-minmax
-- [ ] Mondrian (group/class-conditional) conformal
-- [ ] Conditional-coverage diagnostics (per-group, size-stratified coverage)
+- [x] Jackknife+, CV+, jackknife-minmax
+- [x] Mondrian (group/class-conditional) conformal
+- [x] Conditional-coverage diagnostics (per-group, size-stratified coverage)
 
 ### Fri - shift and streams
-- [ ] Weighted conformal under covariate shift (likelihood-ratio weights)
-- [ ] Adaptive conformal inference (ACI) and its long-run coverage guarantee
-- [ ] Drifting-stream generators and tests
+- [x] Weighted conformal under covariate shift (likelihood-ratio weights)
+- [x] Adaptive conformal inference (ACI) and its long-run coverage guarantee
+- [x] Drifting-stream generators and tests
 
 ### Sat - big feature day
-- [ ] Conformal risk control (monotone losses, e.g. FNR for multilabel)
-- [ ] Exact coverage distribution: Beta(n+1-l, l) checks, `calibration_size_for`
-- [ ] Evaluation harness: repeated random splits, confidence intervals, method tables
+- [x] Conformal risk control (monotone losses, e.g. FNR for multilabel)
+- [x] Exact coverage distribution: Beta(n+1-l, l) checks, `calibration_size_for`
+- [x] Evaluation harness: repeated random splits, confidence intervals, method tables
 - [ ] Hypothesis/property tests across all methods (coverage bounds, monotonicity in alpha,
       nesting of sets)
 - [ ] Input validation hardening and error messages
