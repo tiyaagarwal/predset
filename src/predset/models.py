@@ -31,6 +31,8 @@ def as_2d(X: npt.ArrayLike) -> FloatArray:
         arr = arr[:, None]
     if arr.ndim != 2:
         raise ValueError(f"X must be 1-D or 2-D, got shape {arr.shape}")
+    if not np.isfinite(arr).all():
+        raise ValueError("X contains NaN or infinite values")
     return arr
 
 
