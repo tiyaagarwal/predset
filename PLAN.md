@@ -69,9 +69,9 @@ Python >= 3.11.
 - [x] Input validation hardening and error messages
 
 ### Sun - evidence and polish
-- [ ] Benchmarks on synthetic + real (bundled) datasets with pasted results
-- [ ] Examples and a demo script
-- [ ] README: theory summary, design, measured results, limitations
+- [x] Benchmarks on synthetic datasets with pasted results (no bundled real dataset yet)
+- [x] Examples (ACI drift, covariate shift, classification sets)
+- [x] README: design, measured results, limitations
 
 ## Stretch
 - Conformal p-values and outlier detection.
