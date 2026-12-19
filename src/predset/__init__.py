@@ -18,6 +18,7 @@ from predset.models import (
     pinball_loss,
     polynomial_features,
 )
+from predset.mondrian import ClassConditionalClassifier, MondrianConformalRegressor
 from predset.quantile import conformal_quantile, weighted_conformal_quantile
 from predset.regression import SplitConformalRegressor
 from predset.resampling import CrossConformalRegressor
@@ -29,7 +30,9 @@ __all__ = [
     "APS",
     "LAC",
     "RAPS",
+    "ClassConditionalClassifier",
     "Classifier",
+    "MondrianConformalRegressor",
     "SoftmaxRegression",
     "SplitConformalClassifier",
     "empty_rate",
