@@ -74,7 +74,7 @@ Python >= 3.11.
 - [x] README: design, measured results, limitations
 
 ## Stretch
-- Conformal p-values and outlier detection.
+- [x] Conformal p-values and outlier detection (with BH FDR control).
 - Venn-Abers calibration.
 - Conformal prediction for time series (EnbPI).
 - Batch / vectorised jackknife+ via leave-one-out closed forms for ridge.
