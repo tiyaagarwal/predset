@@ -9,6 +9,13 @@ from predset.classification_metrics import (
 )
 from predset.classification_scores import APS, LAC, RAPS
 from predset.classifiers import Classifier, SoftmaxRegression
+from predset.diagnostics import (
+    coverage_gap,
+    covered_mask,
+    group_coverage,
+    stratified_coverage,
+    worst_slab_coverage,
+)
 from predset.interval_models import MeanScale, QuantilePair
 from predset.metrics import interval_coverage, interval_score, mean_width
 from predset.models import (
@@ -51,6 +58,11 @@ __all__ = [
     "SplitConformalRegressor",
     "__version__",
     "conformal_quantile",
+    "coverage_gap",
+    "covered_mask",
+    "group_coverage",
+    "stratified_coverage",
+    "worst_slab_coverage",
     "interval_coverage",
     "interval_score",
     "mean_width",
