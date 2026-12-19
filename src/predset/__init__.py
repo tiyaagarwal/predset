@@ -23,6 +23,7 @@ from predset.diagnostics import (
     stratified_coverage,
     worst_slab_coverage,
 )
+from predset.evaluate import MethodResult, evaluate_regression, results_table
 from predset.interval_models import MeanScale, QuantilePair
 from predset.metrics import interval_coverage, interval_score, mean_width
 from predset.models import (
@@ -66,6 +67,7 @@ __all__ = [
     "CrossConformalRegressor",
     "LogisticDensityRatio",
     "MeanScale",
+    "MethodResult",
     "MultilabelFNRControl",
     "NormalizedResidual",
     "QuantilePair",
@@ -82,9 +84,11 @@ __all__ = [
     "coverage_std",
     "expected_coverage",
     "conformal_quantile",
+    "results_table",
     "run_aci_regression",
     "coverage_gap",
     "covered_mask",
+    "evaluate_regression",
     "false_negative_rate",
     "group_coverage",
     "stratified_coverage",
