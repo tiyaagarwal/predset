@@ -64,7 +64,7 @@ Python >= 3.11.
 - [x] Conformal risk control (monotone losses, e.g. FNR for multilabel)
 - [x] Exact coverage distribution: Beta(n+1-l, l) checks, `calibration_size_for`
 - [x] Evaluation harness: repeated random splits, confidence intervals, method tables
-- [ ] Hypothesis/property tests across all methods (coverage bounds, monotonicity in alpha,
+- [x] Hypothesis/property tests across all methods (coverage bounds, monotonicity in alpha,
       nesting of sets)
 - [ ] Input validation hardening and error messages
 
