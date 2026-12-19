@@ -4,7 +4,7 @@ Distribution-free prediction intervals and prediction sets via conformal predict
 Wrap any regressor or classifier and get uncertainty estimates with a finite-sample
 coverage guarantee, plus the tooling to check that guarantee empirically.
 
-Work in progress: see [PLAN.md](PLAN.md) for the design and milestones.
+See [PLAN.md](PLAN.md) for the design and milestones.
 
 ## Quickstart
 
@@ -24,6 +24,95 @@ print(f"coverage={interval_coverage(y[2000:], lower, upper):.3f} width={mean_wid
 The linear model is a poor fit for this sine-plus-heteroscedastic-noise data. The
 intervals still reach the 90% target, because split conformal validity does not depend
 on the model. What a weak model costs is width.
+
+## What is in the box
+
+| need | API |
+|---|---|
+| intervals, any regressor | `SplitConformalRegressor` with `AbsoluteResidual`, `NormalizedResidual` (`MeanScale`) or `CQRScore` (`QuantilePair`) |
+| no held-out calibration set | `CrossConformalRegressor`: jackknife+, CV+, jackknife-minmax |
+| prediction sets, any classifier | `SplitConformalClassifier` with `LAC`, `APS`, `RAPS` |
+| per-group / per-class guarantees | `MondrianConformalRegressor`, `ClassConditionalClassifier` |
+| covariate shift | `WeightedConformalRegressor`, `LogisticDensityRatio` |
+| drifting streams | `AdaptiveConformal` (ACI) with its deterministic coverage bound |
+| bounded monotone losses | `crc_lambda`, `MultilabelFNRControl` (conformal risk control) |
+| checking the guarantee | `evaluate_regression`, `results_table`, `coverage_cdf` (exact Beta law), `calibration_size_for`, conditional-coverage diagnostics |
+
+Runtime dependency: NumPy only. The reference models (`RidgeRegression`,
+`QuantileRegression`, `SoftmaxRegression`) exist so examples and tests need nothing else;
+any object with `fit` / `predict` (or `predict_proba`) works.
+
+## Design notes
+
+- The conformal quantile uses the exact finite-sample level `ceil((n+1)(1-alpha))/n` and
+  returns `+inf` (a trivial interval) when `n` is too small for the requested `alpha`,
+  rather than silently under-covering.
+- Nonconformity scores are small objects with `score(y, pred)` and `invert(pred, q)`, so a
+  new method is one class and reuses every wrapper.
+- Inputs are validated at one shared boundary (non-finite features, malformed probability
+  rows, shape mismatches raise `ValueError`).
+- Tests check the statistics, not only the plumbing: coverage is compared with its exact
+  Beta distribution, ACI's bound is tested on adversarial sequences, and property tests
+  cover nesting in `alpha` and affine equivariance.
+
+## Measured results
+
+Everything below is the output of the scripts in `benchmarks/` and `examples/`, run
+as-is. Coverage intervals are normal-approximation 95% CIs over repeated random splits.
+
+### Regression (`python benchmarks/regression.py`)
+
+Synthetic data with sine mean and heteroscedastic noise, degree-4 polynomial features,
+50 repeats, 500 train / 500 calibration / 2000 test, target coverage 0.90.
+
+| method | coverage (target 0.90) | mean width | interval score | worst-slab coverage |
+|---|---|---|---|---|
+| split (abs residual) | 0.899 [0.895, 0.903] | 4.252 | 5.891 | 0.710 |
+| split (normalized) | 0.900 [0.896, 0.904] | 3.758 | 4.763 | 0.809 |
+| split (CQR) | 0.901 [0.897, 0.904] | 3.775 | 4.779 | 0.807 |
+| CV+ (10-fold) | 0.898 [0.895, 0.902] | 4.232 | 5.870 | 0.706 |
+
+All four methods hit the marginal target, as the theory says they must. The difference is
+in efficiency and conditional behaviour: the adaptive scores (normalized, CQR) are about
+11% narrower and raise worst-slab coverage (lowest coverage over 10% slabs of the first
+feature) from about 0.71 to about 0.81. CV+ matches split conformal's width here while
+using all 1000 points for both fitting and calibration.
+
+### Classification (`python benchmarks/classification.py`)
+
+8 overlapping Gaussian classes, softmax regression, 50 repeats, 1000 calibration / 2000
+test, target coverage 0.90.
+
+| score | coverage (target 0.90) | mean set size | singleton rate |
+|---|---|---|---|
+| LAC | 0.904 | 2.902 | 0.001 |
+| APS | 0.904 | 3.052 | 0.016 |
+| RAPS (lam=0.1, k=1) | 0.904 | 2.956 | 0.000 |
+
+Coverage is on target for all three scores. LAC gives the smallest sets on this data; APS
+and RAPS give slightly larger ones (I did not measure conditional coverage here). Singleton rates
+are near zero because the classes overlap heavily at this spread.
+
+### Examples
+
+- `examples/drift_aci.py`: under a volatility ramp, a static interval's coverage over
+  the stream is 0.432 (0.273 over the last 1000 points); ACI holds 0.900.
+- `examples/covariate_shift.py`: under a mean shift, unweighted split conformal covers
+  0.827 of the target; weighted conformal with an estimated density ratio covers 0.897.
+- `examples/classification_sets.py`: APS mean set size grows from 1.03 to 2.81 as class
+  overlap grows, with coverage 0.90-0.91 throughout.
+
+Test suite: 126 tests (unit, integration, Hypothesis property tests), 97.6% line coverage,
+strict mypy and ruff clean.
+
+## Limitations
+
+- Guarantees are marginal and assume exchangeability (or a known/estimated density ratio
+  under shift; the estimate is not itself certified). Conditional coverage is only
+  approximated by adaptive scores and exact for Mondrian groups.
+- The NumPy reference models are deliberately simple. For serious modelling, wrap your own.
+- Jackknife+ and CV+ refit the model `K` times; leave-one-out is quadratic-ish for large `n`.
+- Benchmarks use synthetic data with known ground truth; no real-dataset evaluation yet.
 
 ## Development
 
