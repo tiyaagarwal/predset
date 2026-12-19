@@ -66,7 +66,7 @@ Python >= 3.11.
 - [x] Evaluation harness: repeated random splits, confidence intervals, method tables
 - [x] Hypothesis/property tests across all methods (coverage bounds, monotonicity in alpha,
       nesting of sets)
-- [ ] Input validation hardening and error messages
+- [x] Input validation hardening and error messages
 
 ### Sun - evidence and polish
 - [ ] Benchmarks on synthetic + real (bundled) datasets with pasted results
