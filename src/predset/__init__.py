@@ -26,6 +26,7 @@ from predset.models import (
     polynomial_features,
 )
 from predset.mondrian import ClassConditionalClassifier, MondrianConformalRegressor
+from predset.online import AdaptiveConformal, aci_error_bound, run_aci_regression
 from predset.quantile import (
     conformal_quantile,
     weighted_conformal_quantile,
@@ -40,6 +41,7 @@ __version__ = "0.1.0"
 
 __all__ = [
     "APS",
+    "AdaptiveConformal",
     "LAC",
     "RAPS",
     "ClassConditionalClassifier",
@@ -63,7 +65,9 @@ __all__ = [
     "RidgeRegression",
     "SplitConformalRegressor",
     "__version__",
+    "aci_error_bound",
     "conformal_quantile",
+    "run_aci_regression",
     "coverage_gap",
     "covered_mask",
     "group_coverage",
