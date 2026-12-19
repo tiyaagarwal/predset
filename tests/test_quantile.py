@@ -5,7 +5,12 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from predset.quantile import conformal_quantile, conformal_rank, weighted_conformal_quantile
+from predset.quantile import (
+    conformal_quantile,
+    conformal_rank,
+    weighted_conformal_quantile,
+    weighted_conformal_quantiles,
+)
 
 alphas = st.floats(min_value=0.01, max_value=0.99)
 score_lists = st.lists(
@@ -96,3 +101,14 @@ def test_weighted_validation(weights: list[float], test_weight: float, match: st
 def test_weighted_rejects_nan() -> None:
     with pytest.raises(ValueError, match="NaN"):
         weighted_conformal_quantile([float("nan")], [1.0], 1.0, 0.1)
+
+
+def test_vectorised_weighted_quantiles_match_scalar_version() -> None:
+    rng = np.random.default_rng(0)
+    s = rng.normal(size=60)
+    w = rng.exponential(size=60)
+    tw = rng.exponential(size=25)
+    for alpha in (0.05, 0.2, 0.5):
+        expected = [weighted_conformal_quantile(s, w, t, alpha) for t in tw]
+        assert np.array_equal(weighted_conformal_quantiles(s, w, tw, alpha), expected)
+    assert weighted_conformal_quantiles(s, w, [1e9], 0.0001)[0] == np.inf

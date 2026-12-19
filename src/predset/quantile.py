@@ -80,3 +80,37 @@ def weighted_conformal_quantile(
     if idx >= s.size:
         return math.inf
     return float(s[order][idx])
+
+
+def weighted_conformal_quantiles(
+    scores: npt.ArrayLike,
+    weights: npt.ArrayLike,
+    test_weights: npt.ArrayLike,
+    alpha: float,
+) -> FloatArray:
+    """Vectorised :func:`weighted_conformal_quantile` for many test weights.
+
+    Sorts the calibration scores once, so ``m`` thresholds cost ``O(n log n + m log n)``
+    instead of ``O(m n log n)``.
+    """
+    _check_alpha(alpha)
+    s = np.asarray(scores, dtype=np.float64).ravel()
+    w = np.asarray(weights, dtype=np.float64).ravel()
+    tw = np.asarray(test_weights, dtype=np.float64).ravel()
+    if s.shape != w.shape:
+        raise ValueError(f"scores and weights differ in shape: {s.shape} vs {w.shape}")
+    if np.isnan(s).any():
+        raise ValueError("scores contain NaN")
+    if (w < 0).any() or not np.isfinite(w).all() or (tw < 0).any() or not np.isfinite(tw).all():
+        raise ValueError("weights must be finite and non-negative")
+    total = float(w.sum()) + tw
+    if (total <= 0).any():
+        raise ValueError("weights sum to zero")
+    order = np.argsort(s, kind="stable")
+    sorted_scores = s[order]
+    cum = np.cumsum(w[order])
+    idx = np.searchsorted(cum, (1.0 - alpha - 1e-12) * total, side="left")
+    out = np.full(tw.shape, np.inf)
+    ok = idx < s.size
+    out[ok] = sorted_scores[idx[ok]]
+    return out
