@@ -35,6 +35,7 @@ from predset.models import (
 )
 from predset.mondrian import ClassConditionalClassifier, MondrianConformalRegressor
 from predset.online import AdaptiveConformal, aci_error_bound, run_aci_regression
+from predset.outliers import ConformalOutlierDetector, benjamini_hochberg, conformal_pvalues
 from predset.quantile import (
     conformal_quantile,
     weighted_conformal_quantile,
@@ -54,6 +55,7 @@ __all__ = [
     "LAC",
     "RAPS",
     "ClassConditionalClassifier",
+    "ConformalOutlierDetector",
     "Classifier",
     "MondrianConformalRegressor",
     "SoftmaxRegression",
@@ -77,7 +79,9 @@ __all__ = [
     "SplitConformalRegressor",
     "__version__",
     "aci_error_bound",
+    "benjamini_hochberg",
     "calibration_size_for",
+    "conformal_pvalues",
     "coverage_cdf",
     "crc_lambda",
     "coverage_quantile",

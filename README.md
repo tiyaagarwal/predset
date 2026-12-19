@@ -36,6 +36,7 @@ on the model. What a weak model costs is width.
 | covariate shift | `WeightedConformalRegressor`, `LogisticDensityRatio` |
 | drifting streams | `AdaptiveConformal` (ACI) with its deterministic coverage bound |
 | bounded monotone losses | `crc_lambda`, `MultilabelFNRControl` (conformal risk control) |
+| outlier detection | `ConformalOutlierDetector`, `conformal_pvalues`, `benjamini_hochberg` |
 | checking the guarantee | `evaluate_regression`, `results_table`, `coverage_cdf` (exact Beta law), `calibration_size_for`, conditional-coverage diagnostics |
 
 Runtime dependency: NumPy only. The reference models (`RidgeRegression`,
@@ -102,7 +103,7 @@ are near zero because the classes overlap heavily at this spread.
 - `examples/classification_sets.py`: APS mean set size grows from 1.03 to 2.81 as class
   overlap grows, with coverage 0.90-0.91 throughout.
 
-Test suite: 126 tests (unit, integration, Hypothesis property tests), 97.6% line coverage,
+Test suite: 131 tests (unit, integration, Hypothesis property tests), 97.6% line coverage,
 strict mypy and ruff clean.
 
 ## Limitations
