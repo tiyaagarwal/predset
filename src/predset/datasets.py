@@ -69,3 +69,32 @@ def gaussian_blobs(
     y = rng.integers(0, n_classes, size=n).astype(np.intp)
     X = centres[y] + rng.normal(scale=spread, size=(n, n_features))
     return ClassificationData(X=X, y=y)
+
+
+def covariate_shift(
+    n_source: int, n_target: int, *, shift: float = 1.0, seed: int | None = None
+) -> tuple[RegressionData, RegressionData]:
+    """Source ``x ~ N(0, 1)``, target ``x ~ N(shift, 1)``; shared ``y | x``.
+
+    ``y = x + eps`` with ``sd(eps) = 0.2 + 0.4 |x|``: harder where the target concentrates, so
+    an unweighted calibration set (dominated by easy points) under-covers the target. The exact
+    density ratio is ``exp(shift * x - shift**2 / 2)``, see :func:`gaussian_shift_weights`.
+    """
+    if n_source < 0 or n_target < 0:
+        raise ValueError("sample sizes must be non-negative")
+    rng = np.random.default_rng(seed)
+
+    def draw(n: int, mean: float) -> RegressionData:
+        x = rng.normal(loc=mean, size=(n, 1))
+        scale = 0.2 + 0.4 * np.abs(x[:, 0])
+        return RegressionData(X=x, y=x[:, 0] + rng.normal(size=n) * scale, noise_scale=scale)
+
+    return draw(n_source, 0.0), draw(n_target, shift)
+
+
+def gaussian_shift_weights(X: npt.ArrayLike, shift: float) -> FloatArray:
+    """Exact ``dQ/dP`` for ``P = N(0, 1)``, ``Q = N(shift, 1)`` along the first feature."""
+    x = np.asarray(X, dtype=np.float64)
+    x0 = x if x.ndim == 1 else x[:, 0]
+    out: FloatArray = np.exp(shift * x0 - 0.5 * shift**2)
+    return out
