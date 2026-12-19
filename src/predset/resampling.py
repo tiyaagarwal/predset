@@ -105,7 +105,8 @@ class CrossConformalRegressor:
 
     def predict(self, X: npt.ArrayLike) -> FloatArray:
         """Mean prediction of the leave-out models."""
-        return np.mean([m.predict(as_2d(X)) for m in self._fitted()], axis=0)
+        preds = np.stack([m.predict(as_2d(X)) for m in self._fitted()])
+        return np.asarray(preds.mean(axis=0), dtype=np.float64)
 
     def _fitted(self) -> list[Regressor]:
         if self.residuals_ is None:
