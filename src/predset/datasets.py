@@ -98,3 +98,27 @@ def gaussian_shift_weights(X: npt.ArrayLike, shift: float) -> FloatArray:
     x0 = x if x.ndim == 1 else x[:, 0]
     out: FloatArray = np.exp(shift * x0 - 0.5 * shift**2)
     return out
+
+
+def drifting_stream(
+    n: int, *, drift: str = "volatility", seed: int | None = None
+) -> tuple[FloatArray, FloatArray]:
+    """A time series ``y_t`` and a naive forecast ``pred_t`` whose error law changes over time.
+
+    ``drift`` selects the break: ``"volatility"`` (noise sd ramps from 0.5 to 3),
+    ``"level"`` (the forecast bias jumps by 2 at the midpoint) or ``"none"`` (stationary).
+    Returns ``(y, pred)``; the forecast is the constant 0, so scores are ``|y_t|``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    rng = np.random.default_rng(seed)
+    z = rng.normal(size=n)
+    if drift == "volatility":
+        y = z * np.linspace(0.5, 3.0, n)
+    elif drift == "level":
+        y = z + np.where(np.arange(n) >= n // 2, 2.0, 0.0)
+    elif drift == "none":
+        y = z
+    else:
+        raise ValueError(f"unknown drift {drift!r}")
+    return y, np.zeros(n)
