@@ -9,6 +9,13 @@ from predset.classification_metrics import (
 )
 from predset.classification_scores import APS, LAC, RAPS
 from predset.classifiers import Classifier, SoftmaxRegression
+from predset.coverage import (
+    calibration_size_for,
+    coverage_cdf,
+    coverage_quantile,
+    coverage_std,
+    expected_coverage,
+)
 from predset.diagnostics import (
     coverage_gap,
     covered_mask,
@@ -66,6 +73,11 @@ __all__ = [
     "SplitConformalRegressor",
     "__version__",
     "aci_error_bound",
+    "calibration_size_for",
+    "coverage_cdf",
+    "coverage_quantile",
+    "coverage_std",
+    "expected_coverage",
     "conformal_quantile",
     "run_aci_regression",
     "coverage_gap",
