@@ -20,6 +20,7 @@ from predset.models import (
 )
 from predset.quantile import conformal_quantile, weighted_conformal_quantile
 from predset.regression import SplitConformalRegressor
+from predset.resampling import CrossConformalRegressor
 from predset.scores import AbsoluteResidual, CQRScore, NormalizedResidual
 
 __version__ = "0.1.0"
@@ -37,6 +38,7 @@ __all__ = [
     "singleton_rate",
     "AbsoluteResidual",
     "CQRScore",
+    "CrossConformalRegressor",
     "MeanScale",
     "NormalizedResidual",
     "QuantilePair",
