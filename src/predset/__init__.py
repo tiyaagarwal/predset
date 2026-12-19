@@ -41,6 +41,7 @@ from predset.quantile import (
 )
 from predset.regression import SplitConformalRegressor
 from predset.resampling import CrossConformalRegressor
+from predset.risk import MultilabelFNRControl, crc_lambda, false_negative_rate
 from predset.scores import AbsoluteResidual, CQRScore, NormalizedResidual
 from predset.shift import LogisticDensityRatio, WeightedConformalRegressor
 
@@ -65,6 +66,7 @@ __all__ = [
     "CrossConformalRegressor",
     "LogisticDensityRatio",
     "MeanScale",
+    "MultilabelFNRControl",
     "NormalizedResidual",
     "QuantilePair",
     "QuantileRegression",
@@ -75,6 +77,7 @@ __all__ = [
     "aci_error_bound",
     "calibration_size_for",
     "coverage_cdf",
+    "crc_lambda",
     "coverage_quantile",
     "coverage_std",
     "expected_coverage",
@@ -82,6 +85,7 @@ __all__ = [
     "run_aci_regression",
     "coverage_gap",
     "covered_mask",
+    "false_negative_rate",
     "group_coverage",
     "stratified_coverage",
     "worst_slab_coverage",
