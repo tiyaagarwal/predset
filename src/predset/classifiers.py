@@ -113,3 +113,17 @@ class SoftmaxRegression:
     def predict(self, X: npt.ArrayLike) -> IntArray:
         out: IntArray = self.predict_proba(X).argmax(axis=1).astype(np.intp)
         return out
+
+
+def check_proba(proba: npt.ArrayLike) -> FloatArray:
+    """Validate a ``(n, K)`` matrix of class probabilities (finite, in [0, 1], rows sum to 1)."""
+    arr = np.asarray(proba, dtype=np.float64)
+    if arr.ndim != 2 or arr.shape[1] < 1:
+        raise ValueError(f"probabilities must be a 2-D (n, K) array, got shape {arr.shape}")
+    if not np.isfinite(arr).all():
+        raise ValueError("probabilities contain NaN or infinite values")
+    if (arr < -1e-9).any() or (arr > 1 + 1e-9).any():
+        raise ValueError("probabilities must lie in [0, 1]")
+    if not np.allclose(arr.sum(axis=1), 1.0, atol=1e-6):
+        raise ValueError("each row of probabilities must sum to 1")
+    return arr
