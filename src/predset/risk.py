@@ -36,7 +36,7 @@ def crc_lambda(
         raise ValueError("lambdas must be strictly ascending")
     if not 0.0 < alpha < 1.0 or bound <= 0:
         raise ValueError("alpha must be in (0, 1) and bound positive")
-    if L.min() < 0 or L.max() > bound + 1e-12:
+    if float(np.min(L)) < 0 or float(np.max(L)) > bound + 1e-12:
         raise ValueError(f"losses must lie in [0, {bound}]")
     if np.any(np.diff(L, axis=1) > 1e-12):
         raise ValueError("losses must be non-increasing in lambda")
