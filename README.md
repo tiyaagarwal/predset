@@ -195,6 +195,9 @@ versus 0.56.
 - `examples/monitor_exchangeability.py`: a power martingale on residual scores (delta 0.01)
   alarmed on 1/50 stationary streams and on 50/50 streams with a level jump (median alarm
   936 steps after the break) or a volatility ramp (median alarm at t=1879 of 5000).
+- `examples/predictive_distribution.py`: the PIT histogram of a conformal predictive system
+  over a badly misspecified ridge model is flat within sampling noise (bins of 265-333 for an
+  expected 300), and equal-tailed 50/80/90% intervals cover 0.517 / 0.817 / 0.910.
 - `examples/time_series.py`: after a 6x volatility jump, a static threshold covers 0.194 of
   the turbulent regime; EnbPI covers 0.870 and the quantile tracker 0.886 (target 0.90).
 - `examples/classification_sets.py`: APS mean set size grows from 1.03 to 2.81 as class
