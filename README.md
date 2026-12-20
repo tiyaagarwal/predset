@@ -116,6 +116,24 @@ on the CI-class CPU of this run; the ratio matters more than the absolute times.
 The Sherman-Morrison form reproduces explicit refitting to machine precision and the gap in
 cost grows with `n`, since refitting does `n` fits and the closed form does one.
 
+### Time series under a volatility jump (`python benchmarks/timeseries.py`)
+
+AR(2) series, 700 calm steps (noise sd 0.5) then 700 turbulent steps (sd 3.0), ridge AR(5)
+forecaster trained on the first 300 points, 20 repeated series, target coverage 0.90.
+
+| method | coverage | coverage, turbulent regime | mean width | width, turbulent regime |
+|---|---|---|---|---|
+| static split | 0.456 | 0.208 | 1.63 | 1.63 |
+| EnbPI (window 100) | 0.883 | 0.874 | 6.77 | 9.66 |
+| ACI (gamma 0.01) | 0.900 | 0.900 | 7.22 | 10.36 |
+| tracker (eta 0.5) | 0.891 | 0.888 | 6.97 | 9.88 |
+
+A threshold calibrated before the regime change covers only about 21% of the turbulent
+period. All three online methods restore coverage near the target by widening about 6x. ACI
+and the tracker carry deterministic long-run guarantees; EnbPI has none here and
+under-covers slightly (0.87 in the turbulent regime), the price of reacting through a
+residual window alone. The tracker matches ACI with O(1) memory.
+
 ### Examples
 
 - `examples/drift_aci.py`: under a volatility ramp, a static interval's coverage over
