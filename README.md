@@ -37,6 +37,7 @@ on the model. What a weak model costs is width.
 | drifting streams | `AdaptiveConformal` (ACI) with its deterministic coverage bound |
 | bounded monotone losses | `crc_lambda`, `MultilabelFNRControl` (conformal risk control) |
 | outlier detection | `ConformalOutlierDetector`, `conformal_pvalues`, `benjamini_hochberg` |
+| calibrated probabilities with an uncertainty interval | `VennAbers` (isotonic Venn-Abers, `predict_interval` gives `[p0, p1]`) |
 | checking the guarantee | `evaluate_regression`, `results_table`, `coverage_cdf` (exact Beta law), `calibration_size_for`, conditional-coverage diagnostics |
 
 Runtime dependency: NumPy only. The reference models (`RidgeRegression`,
