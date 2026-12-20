@@ -33,6 +33,7 @@ from predset.diagnostics import (
 from predset.evaluate import MethodResult, evaluate_regression, results_table
 from predset.fast_jackknife import RidgeJackknifePlus
 from predset.interval_models import MeanScale, QuantilePair
+from predset.martingale import ExchangeabilityMartingale, detect_change
 from predset.metrics import interval_coverage, interval_score, mean_width
 from predset.models import (
     KNNRegressor,
@@ -77,6 +78,7 @@ __all__ = [
     "SplitConformalClassifier",
     "brier_score",
     "conformal_select",
+    "detect_change",
     "expected_calibration_error",
     "log_loss",
     "reliability_table",
@@ -94,6 +96,7 @@ __all__ = [
     "CQRScore",
     "CrossConformalRegressor",
     "EnbPI",
+    "ExchangeabilityMartingale",
     "LogisticDensityRatio",
     "MeanScale",
     "MethodResult",
