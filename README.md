@@ -152,6 +152,23 @@ is exactly Platt's assumption, while isotonic Venn-Abers pays for flexibility it
 need with 500 points. What Venn-Abers adds is the interval `[p0, p1]`: its mean width was
 0.040, a data-driven statement of how uncertain each calibrated probability itself is.
 
+### Symmetric vs asymmetric CQR (`python benchmarks/skewed.py`)
+
+Right-skewed noise (`y = x + Exponential(1)`), 1000 train / 1000 calibration / 2000 test,
+30 repeats, target coverage 0.90. The crude band is a ridge mean +/- 0.5.
+
+| base band | method | coverage | below lower | above upper | mean width |
+|---|---|---|---|---|---|
+| quantile regression | symmetric CQR | 0.899 | 0.050 | 0.051 | 2.966 |
+| quantile regression | asymmetric CQR | 0.898 | 0.048 | 0.054 | 2.917 |
+| crude band | symmetric CQR | 0.897 | 0.000 | 0.102 | 2.586 |
+| crude band | asymmetric CQR | 0.897 | 0.049 | 0.054 | 2.899 |
+
+Marginal coverage is identical everywhere, as it must be. With a well-fitted quantile pair
+the two variants are practically the same. With a crude band the symmetric version spends
+all its error on one side (never misses below, misses 10.2% above) while the asymmetric
+version keeps each tail near its 5% budget, at the cost of a wider interval (2.90 vs 2.59).
+
 ### Examples
 
 - `examples/drift_aci.py`: under a volatility ramp, a static interval's coverage over
