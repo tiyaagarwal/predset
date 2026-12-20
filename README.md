@@ -203,7 +203,7 @@ versus 0.56.
 - `examples/classification_sets.py`: APS mean set size grows from 1.03 to 2.81 as class
   overlap grows, with coverage 0.90-0.91 throughout.
 
-Test suite: 131 tests (unit, integration, Hypothesis property tests), 97.6% line coverage,
+Test suite: 184 tests (unit, integration, Hypothesis property tests), 96.9% line coverage,
 strict mypy and ruff clean.
 
 ## Limitations

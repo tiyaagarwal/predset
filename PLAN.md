@@ -78,4 +78,6 @@ Python >= 3.12.
 - [x] Venn-Abers calibration.
 - [x] Conformal prediction for time series (EnbPI).
 - [x] Batch / vectorised jackknife+ via leave-one-out closed forms for ridge.
-- Plotting helpers (matplotlib optional extra).
+- Plotting helpers (matplotlib optional extra): not done; text tables cover the benchmarks.
+- [x] Beyond the plan: predictive distributions, conformal selection, quantile tracking,
+      exchangeability martingale, KNN difficulty model, calibration metrics.
