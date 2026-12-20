@@ -135,6 +135,23 @@ and the tracker carry deterministic long-run guarantees; EnbPI has none here and
 under-covers slightly (0.87 in the turbulent regime), the price of reacting through a
 residual window alone. The tracker matches ACI with O(1) memory.
 
+### Probability calibration (`python benchmarks/calibration.py`)
+
+Two overlapping Gaussian classes in 5 dimensions; an unregularised logistic model trained on
+only 100 points (overconfident); 500 calibration points, 1000 test points, 15 repeats.
+
+| probabilities | Brier | log loss | ECE (10 bins) |
+|---|---|---|---|
+| raw | 0.1390 | 0.4379 | 0.0584 |
+| Platt | 0.1347 | 0.4187 | 0.0351 |
+| Venn-Abers | 0.1376 | 0.4280 | 0.0471 |
+
+Both calibrators improve on the raw scores, but Platt scaling wins on all three metrics
+here: the logistic model's score really is a monotone sigmoid away from calibrated, which
+is exactly Platt's assumption, while isotonic Venn-Abers pays for flexibility it does not
+need with 500 points. What Venn-Abers adds is the interval `[p0, p1]`: its mean width was
+0.040, a data-driven statement of how uncertain each calibrated probability itself is.
+
 ### Examples
 
 - `examples/drift_aci.py`: under a volatility ramp, a static interval's coverage over
