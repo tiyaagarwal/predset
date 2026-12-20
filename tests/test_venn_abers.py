@@ -65,3 +65,14 @@ def test_validation() -> None:
         VennAbers().fit([0.1], [0, 1])
     with pytest.raises(RuntimeError):
         VennAbers().predict_proba([0.5])
+
+
+def test_shared_positions_match_one_at_a_time() -> None:
+    rng = np.random.default_rng(5)
+    s = np.round(rng.uniform(size=120), 1)  # many ties and repeated insertion positions
+    y = (rng.uniform(size=120) < s).astype(float)
+    va = VennAbers().fit(s, y)
+    batch = va.predict_interval(np.array([0.0, 0.3, 0.3, 0.7, 1.0, 0.7]))
+    for j, t in enumerate([0.0, 0.3, 0.3, 0.7, 1.0, 0.7]):
+        single = va.predict_interval([t])
+        assert batch[0][j] == single[0][0] and batch[1][j] == single[1][0]

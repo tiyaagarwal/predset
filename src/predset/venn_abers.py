@@ -66,14 +66,17 @@ class VennAbers:
         t = np.asarray(scores, dtype=np.float64).ravel()
         if not np.isfinite(t).all():
             raise ValueError("scores must be finite")
-        p0, p1 = np.empty(t.size), np.empty(t.size)
-        for j, s in enumerate(t):
-            pos = int(np.searchsorted(self._scores, s, side="left"))
+        # The fit depends on a test score only through its insertion position, so solve
+        # once per distinct position and share the result between test points.
+        positions = np.searchsorted(self._scores, t, side="left")
+        unique, inverse = np.unique(positions, return_inverse=True)
+        lo, hi = np.empty(unique.size), np.empty(unique.size)
+        for k, pos in enumerate(unique):
             labels = np.insert(self._labels, pos, 0.0)
-            p0[j] = pool_adjacent_violators(labels)[pos]
+            lo[k] = pool_adjacent_violators(labels)[pos]
             labels[pos] = 1.0
-            p1[j] = pool_adjacent_violators(labels)[pos]
-        return p0, p1
+            hi[k] = pool_adjacent_violators(labels)[pos]
+        return lo[inverse], hi[inverse]
 
     def predict_proba(self, scores: npt.ArrayLike) -> FloatArray:
         """Merged calibrated probability of class 1: ``p1 / (1 - p0 + p1)``."""
