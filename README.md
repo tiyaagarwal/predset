@@ -169,6 +169,22 @@ the two variants are practically the same. With a crude band the symmetric versi
 all its error on one side (never misses below, misses 10.2% above) while the asymmetric
 version keeps each tail near its 5% budget, at the cost of a wider interval (2.90 vs 2.59).
 
+### Conformal selection (`python benchmarks/selection.py`)
+
+Pick test units with `y > 1` where the model score is `mu` and `y = mu + N(0, 0.7^2)`;
+2000 calibration / 2000 test units, 200 repeats, FDR target 0.2.
+
+| rule | FDR (target 0.2) | power | mean selected |
+|---|---|---|---|
+| naive (mu > c) | 0.269 | 0.563 | 317.4 |
+| conformal selection | 0.201 | 0.439 | 228.1 |
+
+The plug-in rule "trust the model, select where `mu > c`" overshoots the FDR target by a
+third (0.269); conformal selection lands on it. FDR sitting at the target rather than below
+it is expected: the guarantee is tight for these p-values (a separate 400-repeat check gave
+0.098, 0.199 and 0.398 at targets 0.1, 0.2 and 0.4). The price of validity is power, 0.44
+versus 0.56.
+
 ### Examples
 
 - `examples/drift_aci.py`: under a volatility ramp, a static interval's coverage over
