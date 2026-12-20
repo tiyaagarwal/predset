@@ -77,5 +77,5 @@ Python >= 3.12.
 - [x] Conformal p-values and outlier detection (with BH FDR control).
 - [x] Venn-Abers calibration.
 - Conformal prediction for time series (EnbPI).
-- Batch / vectorised jackknife+ via leave-one-out closed forms for ridge.
+- [x] Batch / vectorised jackknife+ via leave-one-out closed forms for ridge.
 - Plotting helpers (matplotlib optional extra).

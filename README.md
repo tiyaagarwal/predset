@@ -31,6 +31,7 @@ on the model. What a weak model costs is width.
 |---|---|
 | intervals, any regressor | `SplitConformalRegressor` with `AbsoluteResidual`, `NormalizedResidual` (`MeanScale`) or `CQRScore` (`QuantilePair`) |
 | no held-out calibration set | `CrossConformalRegressor`: jackknife+, CV+, jackknife-minmax |
+| exact jackknife+ for ridge in one fit | `RidgeJackknifePlus` (Sherman-Morrison leave-one-out, matches refitting to 1e-8) |
 | prediction sets, any classifier | `SplitConformalClassifier` with `LAC`, `APS`, `RAPS` |
 | per-group / per-class guarantees | `MondrianConformalRegressor`, `ClassConditionalClassifier` |
 | covariate shift | `WeightedConformalRegressor`, `LogisticDensityRatio` |

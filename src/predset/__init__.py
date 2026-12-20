@@ -24,6 +24,7 @@ from predset.diagnostics import (
     worst_slab_coverage,
 )
 from predset.evaluate import MethodResult, evaluate_regression, results_table
+from predset.fast_jackknife import RidgeJackknifePlus
 from predset.interval_models import MeanScale, QuantilePair
 from predset.metrics import interval_coverage, interval_score, mean_width
 from predset.models import (
@@ -76,6 +77,7 @@ __all__ = [
     "QuantilePair",
     "QuantileRegression",
     "Regressor",
+    "RidgeJackknifePlus",
     "RidgeRegression",
     "SplitConformalRegressor",
     "VennAbers",
