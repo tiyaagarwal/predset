@@ -1,5 +1,6 @@
 """predset: distribution-free prediction intervals and sets via conformal prediction."""
 
+from predset.asymmetric import AsymmetricCQR
 from predset.classification import SplitConformalClassifier
 from predset.classification_metrics import (
     empty_rate,
@@ -70,6 +71,7 @@ __all__ = [
     "set_coverage",
     "singleton_rate",
     "AbsoluteResidual",
+    "AsymmetricCQR",
     "CQRScore",
     "CrossConformalRegressor",
     "EnbPI",

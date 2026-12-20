@@ -48,7 +48,7 @@ Python >= 3.12.
 ### Wed - adaptive regression
 - [x] Normalized (locally weighted) residual score with a difficulty model
 - [x] Linear quantile regression (pinball loss) reference model
-- [x] CQR (asymmetric CQR still open)
+- [x] CQR + asymmetric CQR
 
 ### Thu - resampling and conditional methods
 - [x] Jackknife+, CV+, jackknife-minmax
