@@ -48,6 +48,7 @@ from predset.regression import SplitConformalRegressor
 from predset.resampling import CrossConformalRegressor
 from predset.risk import MultilabelFNRControl, crc_lambda, false_negative_rate
 from predset.scores import AbsoluteResidual, CQRScore, NormalizedResidual
+from predset.selection import conformal_select, selection_pvalues
 from predset.shift import LogisticDensityRatio, WeightedConformalRegressor
 from predset.timeseries import EnbPI, lag_features, run_enbpi
 from predset.tracking import QuantileTracker, track_regression, tracking_error_bound
@@ -66,9 +67,11 @@ __all__ = [
     "MondrianConformalRegressor",
     "SoftmaxRegression",
     "SplitConformalClassifier",
+    "conformal_select",
     "empty_rate",
     "lag_features",
     "run_enbpi",
+    "selection_pvalues",
     "track_regression",
     "tracking_error_bound",
     "mean_set_size",

@@ -41,6 +41,7 @@ on the model. What a weak model costs is width.
 | drifting streams | `AdaptiveConformal` (ACI) with its deterministic coverage bound |
 | drifting streams, O(1) memory | `QuantileTracker`, `track_regression` (online pinball-loss descent with a deterministic miscoverage bound) |
 | bounded monotone losses | `crc_lambda`, `MultilabelFNRControl` (conformal risk control) |
+| select units with `y > c`, FDR-controlled | `conformal_select`, `selection_pvalues` (conformal selection, Jin & Candes) |
 | outlier detection | `ConformalOutlierDetector`, `conformal_pvalues`, `benjamini_hochberg` |
 | calibrated probabilities with an uncertainty interval | `VennAbers` (isotonic Venn-Abers, `predict_interval` gives `[p0, p1]`) |
 | checking the guarantee | `evaluate_regression`, `results_table`, `coverage_cdf` (exact Beta law), `calibration_size_for`, conditional-coverage diagnostics |
