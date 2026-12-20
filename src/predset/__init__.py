@@ -1,6 +1,12 @@
 """predset: distribution-free prediction intervals and sets via conformal prediction."""
 
 from predset.asymmetric import AsymmetricCQR
+from predset.calibration import (
+    brier_score,
+    expected_calibration_error,
+    log_loss,
+    reliability_table,
+)
 from predset.classification import SplitConformalClassifier
 from predset.classification_metrics import (
     empty_rate,
@@ -69,7 +75,11 @@ __all__ = [
     "MondrianConformalRegressor",
     "SoftmaxRegression",
     "SplitConformalClassifier",
+    "brier_score",
     "conformal_select",
+    "expected_calibration_error",
+    "log_loss",
+    "reliability_table",
     "empty_rate",
     "lag_features",
     "run_enbpi",
