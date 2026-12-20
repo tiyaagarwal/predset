@@ -145,3 +145,44 @@ class QuantileRegression:
             raise ValueError(f"expected {self.coef_.shape[0]} features, got {Xa.shape[1]}")
         out: FloatArray = Xa @ self.coef_ + self.intercept_
         return out
+
+
+class KNNRegressor:
+    """Brute-force ``k``-nearest-neighbour regression (Euclidean, uniform weights).
+
+    Useful as a local difficulty model: fitted to absolute residuals it estimates the noise
+    level near each point without assuming a global functional form (see ``MeanScale``).
+    """
+
+    def __init__(self, k: int = 15) -> None:
+        if k < 1:
+            raise ValueError(f"k must be positive, got {k}")
+        self.k = k
+        self._X: FloatArray | None = None
+        self._y: FloatArray | None = None
+
+    def fit(self, X: npt.ArrayLike, y: npt.ArrayLike) -> Self:
+        Xa = as_2d(X)
+        ya = np.asarray(y, dtype=np.float64).ravel()
+        if Xa.shape[0] != ya.shape[0]:
+            raise ValueError(f"X has {Xa.shape[0]} rows but y has {ya.shape[0]}")
+        if Xa.shape[0] == 0:
+            raise ValueError("cannot fit on zero samples")
+        self._X, self._y = Xa, ya
+        return self
+
+    def predict(self, X: npt.ArrayLike) -> FloatArray:
+        if self._X is None or self._y is None:
+            raise RuntimeError("model is not fitted")
+        Xa = as_2d(X)
+        if Xa.shape[1] != self._X.shape[1]:
+            raise ValueError(f"expected {self._X.shape[1]} features, got {Xa.shape[1]}")
+        k = min(self.k, self._X.shape[0])
+        out = np.empty(Xa.shape[0])
+        train_sq = np.einsum("ij,ij->i", self._X, self._X)
+        for start in range(0, Xa.shape[0], 512):  # chunk to bound the distance matrix
+            block = Xa[start : start + 512]
+            d2 = np.einsum("ij,ij->i", block, block)[:, None] - 2.0 * block @ self._X.T + train_sq
+            idx = np.argpartition(d2, k - 1, axis=1)[:, :k]
+            out[start : start + 512] = self._y[idx].mean(axis=1)
+        return out

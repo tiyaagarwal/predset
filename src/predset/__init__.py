@@ -29,6 +29,7 @@ from predset.fast_jackknife import RidgeJackknifePlus
 from predset.interval_models import MeanScale, QuantilePair
 from predset.metrics import interval_coverage, interval_score, mean_width
 from predset.models import (
+    KNNRegressor,
     QuantileRegression,
     Regressor,
     RidgeRegression,
@@ -59,6 +60,7 @@ __version__ = "0.1.0"
 __all__ = [
     "APS",
     "AdaptiveConformal",
+    "KNNRegressor",
     "LAC",
     "RAPS",
     "ClassConditionalClassifier",
