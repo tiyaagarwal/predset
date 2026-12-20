@@ -192,6 +192,9 @@ versus 0.56.
   the stream is 0.432 (0.273 over the last 1000 points); ACI holds 0.900.
 - `examples/covariate_shift.py`: under a mean shift, unweighted split conformal covers
   0.827 of the target; weighted conformal with an estimated density ratio covers 0.897.
+- `examples/monitor_exchangeability.py`: a power martingale on residual scores (delta 0.01)
+  alarmed on 1/50 stationary streams and on 50/50 streams with a level jump (median alarm
+  936 steps after the break) or a volatility ramp (median alarm at t=1879 of 5000).
 - `examples/time_series.py`: after a 6x volatility jump, a static threshold covers 0.194 of
   the turbulent regime; EnbPI covers 0.870 and the quantile tracker 0.886 (target 0.90).
 - `examples/classification_sets.py`: APS mean set size grows from 1.03 to 2.81 as class
