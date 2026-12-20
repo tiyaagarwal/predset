@@ -38,6 +38,7 @@ from predset.models import (
 from predset.mondrian import ClassConditionalClassifier, MondrianConformalRegressor
 from predset.online import AdaptiveConformal, aci_error_bound, run_aci_regression
 from predset.outliers import ConformalOutlierDetector, benjamini_hochberg, conformal_pvalues
+from predset.predictive import SplitConformalPredictiveSystem
 from predset.quantile import (
     conformal_quantile,
     weighted_conformal_quantile,
@@ -89,6 +90,7 @@ __all__ = [
     "Regressor",
     "RidgeJackknifePlus",
     "RidgeRegression",
+    "SplitConformalPredictiveSystem",
     "SplitConformalRegressor",
     "VennAbers",
     "__version__",
