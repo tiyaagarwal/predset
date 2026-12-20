@@ -38,6 +38,7 @@ on the model. What a weak model costs is width.
 | covariate shift | `WeightedConformalRegressor`, `LogisticDensityRatio` |
 | time series, no calibration block | `EnbPI` / `run_enbpi` (bootstrap ensemble, out-of-bag residuals, sliding window), `lag_features` |
 | drifting streams | `AdaptiveConformal` (ACI) with its deterministic coverage bound |
+| drifting streams, O(1) memory | `QuantileTracker`, `track_regression` (online pinball-loss descent with a deterministic miscoverage bound) |
 | bounded monotone losses | `crc_lambda`, `MultilabelFNRControl` (conformal risk control) |
 | outlier detection | `ConformalOutlierDetector`, `conformal_pvalues`, `benjamini_hochberg` |
 | calibrated probabilities with an uncertainty interval | `VennAbers` (isotonic Venn-Abers, `predict_interval` gives `[p0, p1]`) |

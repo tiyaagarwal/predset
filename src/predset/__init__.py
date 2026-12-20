@@ -49,6 +49,7 @@ from predset.risk import MultilabelFNRControl, crc_lambda, false_negative_rate
 from predset.scores import AbsoluteResidual, CQRScore, NormalizedResidual
 from predset.shift import LogisticDensityRatio, WeightedConformalRegressor
 from predset.timeseries import EnbPI, lag_features, run_enbpi
+from predset.tracking import QuantileTracker, track_regression, tracking_error_bound
 from predset.venn_abers import VennAbers
 
 __version__ = "0.1.0"
@@ -67,6 +68,8 @@ __all__ = [
     "empty_rate",
     "lag_features",
     "run_enbpi",
+    "track_regression",
+    "tracking_error_bound",
     "mean_set_size",
     "set_coverage",
     "singleton_rate",
@@ -81,6 +84,7 @@ __all__ = [
     "MultilabelFNRControl",
     "NormalizedResidual",
     "QuantilePair",
+    "QuantileTracker",
     "QuantileRegression",
     "Regressor",
     "RidgeJackknifePlus",
