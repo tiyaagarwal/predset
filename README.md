@@ -35,6 +35,7 @@ on the model. What a weak model costs is width.
 | prediction sets, any classifier | `SplitConformalClassifier` with `LAC`, `APS`, `RAPS` |
 | per-group / per-class guarantees | `MondrianConformalRegressor`, `ClassConditionalClassifier` |
 | covariate shift | `WeightedConformalRegressor`, `LogisticDensityRatio` |
+| time series, no calibration block | `EnbPI` / `run_enbpi` (bootstrap ensemble, out-of-bag residuals, sliding window), `lag_features` |
 | drifting streams | `AdaptiveConformal` (ACI) with its deterministic coverage bound |
 | bounded monotone losses | `crc_lambda`, `MultilabelFNRControl` (conformal risk control) |
 | outlier detection | `ConformalOutlierDetector`, `conformal_pvalues`, `benjamini_hochberg` |

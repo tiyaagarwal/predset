@@ -47,6 +47,7 @@ from predset.resampling import CrossConformalRegressor
 from predset.risk import MultilabelFNRControl, crc_lambda, false_negative_rate
 from predset.scores import AbsoluteResidual, CQRScore, NormalizedResidual
 from predset.shift import LogisticDensityRatio, WeightedConformalRegressor
+from predset.timeseries import EnbPI, lag_features, run_enbpi
 from predset.venn_abers import VennAbers
 
 __version__ = "0.1.0"
@@ -63,12 +64,15 @@ __all__ = [
     "SoftmaxRegression",
     "SplitConformalClassifier",
     "empty_rate",
+    "lag_features",
+    "run_enbpi",
     "mean_set_size",
     "set_coverage",
     "singleton_rate",
     "AbsoluteResidual",
     "CQRScore",
     "CrossConformalRegressor",
+    "EnbPI",
     "LogisticDensityRatio",
     "MeanScale",
     "MethodResult",

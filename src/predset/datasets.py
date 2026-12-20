@@ -122,3 +122,25 @@ def drifting_stream(
     else:
         raise ValueError(f"unknown drift {drift!r}")
     return y, np.zeros(n)
+
+
+def ar_series(
+    n: int,
+    *,
+    phi: tuple[float, ...] = (0.6, -0.3),
+    noise_sd: float = 1.0,
+    seed: int | None = None,
+) -> FloatArray:
+    """Stationary-ish AR(p) series ``x_t = sum_k phi_k x_{t-k} + noise_sd * eps_t``.
+
+    A burn-in of 100 steps is discarded so the first returned point is near stationarity.
+    """
+    if n < 0 or noise_sd <= 0:
+        raise ValueError("need n >= 0 and noise_sd > 0")
+    rng = np.random.default_rng(seed)
+    p, burn = len(phi), 100
+    x = np.zeros(n + burn + p)
+    eps = rng.normal(scale=noise_sd, size=x.size)
+    for t in range(p, x.size):
+        x[t] = sum(phi[k] * x[t - 1 - k] for k in range(p)) + eps[t]
+    return x[p + burn :]

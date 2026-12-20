@@ -76,6 +76,6 @@ Python >= 3.12.
 ## Stretch
 - [x] Conformal p-values and outlier detection (with BH FDR control).
 - [x] Venn-Abers calibration.
-- Conformal prediction for time series (EnbPI).
+- [x] Conformal prediction for time series (EnbPI).
 - [x] Batch / vectorised jackknife+ via leave-one-out closed forms for ridge.
 - Plotting helpers (matplotlib optional extra).
