@@ -101,6 +101,21 @@ Coverage is on target for all three scores. LAC gives the smallest sets on this 
 and RAPS give slightly larger ones (I did not measure conditional coverage here). Singleton rates
 are near zero because the classes overlap heavily at this spread.
 
+### Closed-form jackknife+ (`python benchmarks/fast_jackknife.py`)
+
+Ridge with 5 features, 100 test points, leave-one-out jackknife+ at alpha 0.1. Wall-clock
+on the CI-class CPU of this run; the ratio matters more than the absolute times.
+
+| n | refit (s) | closed form (s) | speedup | max interval difference |
+|---|---|---|---|---|
+| 200 | 0.011 | 0.0006 | 20x | 1.8e-15 |
+| 500 | 0.034 | 0.0010 | 33x | 2.7e-15 |
+| 1000 | 0.089 | 0.0018 | 50x | 1.3e-15 |
+| 2000 | 0.261 | 0.0029 | 89x | 3.6e-15 |
+
+The Sherman-Morrison form reproduces explicit refitting to machine precision and the gap in
+cost grows with `n`, since refitting does `n` fits and the closed form does one.
+
 ### Examples
 
 - `examples/drift_aci.py`: under a volatility ramp, a static interval's coverage over
