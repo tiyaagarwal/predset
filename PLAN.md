@@ -4,7 +4,7 @@ Goal: a distribution-free uncertainty quantification library built on conformal
 prediction. Wrap any point predictor or classifier and get prediction intervals / sets
 with finite-sample marginal coverage guarantees, plus an evaluation harness rigorous
 enough to *check* those guarantees empirically. Runtime dependency: NumPy only.
-Python >= 3.11.
+Python >= 3.12.
 
 ## Why it is interesting
 

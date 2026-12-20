@@ -29,7 +29,7 @@ def conformal_pvalues(calibration_scores: npt.ArrayLike, test_scores: npt.ArrayL
     if not (np.all(np.isfinite(cal)) and np.all(np.isfinite(test))):
         raise ValueError("scores must be finite")
     n_ge = cal.size - np.searchsorted(cal, test, side="left")
-    return (1.0 + n_ge) / (cal.size + 1.0)
+    return np.asarray((1.0 + n_ge) / (cal.size + 1.0), dtype=np.float64)
 
 
 def benjamini_hochberg(pvalues: npt.ArrayLike, alpha: float) -> BoolArray:

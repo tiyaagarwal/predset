@@ -7,7 +7,7 @@ name = "predset"
 version = "0.1.0"
 description = "Distribution-free prediction intervals and sets via conformal prediction"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "Tiya Agarwal" }]
 dependencies = ["numpy>=1.26"]
@@ -27,7 +27,7 @@ addopts = "-q"
 
 [tool.mypy]
 strict = true
-python_version = "3.11"
+python_version = "3.12"
 files = ["src", "tests"]
 
 [tool.ruff]
